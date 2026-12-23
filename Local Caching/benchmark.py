@@ -1,6 +1,6 @@
 from time import perf_counter, sleep
 
-from local_cache import TTLCache
+from app.local_cache import TTLCache
 
 
 cache = TTLCache(maxsize=100, ttl=60)
