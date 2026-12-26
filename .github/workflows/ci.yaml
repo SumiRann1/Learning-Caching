@@ -9,6 +9,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CacheMart
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -16,6 +19,6 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r dev-requirements.txt
       - name: Linting and formatting
         run: ruff check . && ruff format --check .
